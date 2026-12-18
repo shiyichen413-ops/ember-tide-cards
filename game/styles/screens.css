@@ -1,0 +1,34 @@
+/* Ember Tide — title, victory / defeat, and the help overlay. */
+#title-screen, #end-screen { align-items: center; justify-content: center; padding: 18px; }
+#title-screen h1, #end-screen h1 { font-size: 84px; font-weight: 900; letter-spacing: 6px; line-height: 1.02;
+  color: var(--gold-hot); text-shadow: 0 0 34px rgba(246,201,110,.65), 0 4px 0 #8a5f1c; text-align: center; }
+.title-lanterns { display: flex; gap: 34px; font-size: 30px; margin-bottom: 6px; }
+.title-lanterns span:nth-child(1) { color: var(--stone); } .title-lanterns span:nth-child(2) { color: var(--ember); }
+.title-lanterns span:nth-child(3) { color: var(--tide); } .title-lanterns span:nth-child(4) { color: var(--bloom); }
+.how-row { display: flex; gap: 12px; margin-top: 14px; }
+.how-row div { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 13px;
+  padding: 8px 16px; text-align: center; display: grid; gap: 1px; }
+.how-row b { font-size: 17px; } .how-row span { font-size: 13px; color: var(--ink-dim); }
+.rule-line { margin-top: 13px; font-size: 16.5px; color: var(--ink); text-align: center; max-width: 900px; }
+.difficulty { display: flex; gap: 10px; margin-top: 15px; }
+.difficulty button { padding: 9px 22px; font-size: 16px; font-weight: 900; border-radius: 999px;
+  color: var(--ink); background: var(--panel); border: 2px solid var(--panel-edge); }
+.difficulty button.chosen { background: var(--gold); color: #4a2f05; border-color: #a97c2f; }
+#end-screen h1.defeat { color: #b9c6e4; text-shadow: 0 0 30px rgba(120,150,220,.6), 0 4px 0 #33415e; }
+#end-grade { margin-top: 12px; font-size: 21px; font-weight: 900; color: var(--gold-hot);
+  background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 999px; padding: 7px 22px; }
+#end-stats { display: grid; grid-template-columns: repeat(4, 196px); gap: 12px; margin-top: 16px; }
+.stat-tile { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px;
+  padding: 13px 10px; text-align: center; }
+.stat-tile b { display: block; font-size: 36px; color: var(--gold-hot); line-height: 1.1; }
+.stat-tile span { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--ink-dim); }
+#end-highlights { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+#end-highlights span { background: rgba(20, 44, 34, .85); border: 1px solid rgba(123,228,149,.45);
+  border-radius: 999px; padding: 6px 15px; font-size: 15px; font-weight: 800; }
+#help-overlay { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center;
+  background: rgba(4, 10, 26, .72); }
+.help-card { width: 640px; background: #12244a; border: 2px solid var(--panel-edge);
+  border-radius: 22px; padding: 26px 32px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.help-card h2 { font-size: 28px; color: var(--gold-hot); margin-bottom: 12px; }
+.help-card li { margin: 8px 0 8px 20px; font-size: 16.5px; line-height: 1.4; }
+.help-card .big-button { display: block; margin: 16px auto 0; }
