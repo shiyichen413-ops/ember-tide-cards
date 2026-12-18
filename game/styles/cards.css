@@ -1,0 +1,47 @@
+/* Ember Tide — the cards themselves: big values, suit colour + shape. */
+#hand { display: flex; gap: 10px; align-items: flex-end; justify-content: center; }
+.card {
+  position: relative; width: 132px; height: 188px; border-radius: 14px; padding: 9px 10px;
+  color: #221607; text-align: left; border: 3px solid rgba(0,0,0,.35);
+  box-shadow: 0 10px 24px rgba(0,0,0,.5); transition: transform .16s ease, box-shadow .16s ease;
+  display: flex; flex-direction: column; font-family: inherit;
+}
+button.card:hover:not(:disabled) { transform: translateY(-16px) rotate(-1deg);
+  box-shadow: 0 20px 34px rgba(0,0,0,.55), 0 0 0 3px var(--gold-hot); }
+button.card:disabled { filter: saturate(.45) brightness(.72); cursor: default; }
+.card.suit-ember { background: linear-gradient(165deg, #ffe3c2, #ffb27a 55%, #ff8a4d); }
+.card.suit-tide  { background: linear-gradient(165deg, #d9f4fd, #93d9f2 55%, #4fb6dd); }
+.card.suit-bloom { background: linear-gradient(165deg, #e4f9df, #a9e8b4 55%, #63c97e); }
+.card.suit-stone { background: linear-gradient(165deg, #f0e4fd, #cdaef2 55%, #9d72d8); }
+.card .cost { position: absolute; top: -11px; left: -11px; width: 38px; height: 38px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff3cf, var(--gold) 65%, #b9832e);
+  border: 2px solid #8a5f1c; display: grid; place-items: center;
+  font-size: 20px; font-weight: 900; color: #4a2f05; box-shadow: 0 3px 8px rgba(0,0,0,.4); }
+.card .key-hint { position: absolute; top: 7px; right: 8px; font-size: 12px; font-weight: 900;
+  background: rgba(0,0,0,.22); color: #fff; border-radius: 5px; padding: 1px 6px; }
+.card .suit-mark { font-size: 40px; line-height: 1; text-align: center; margin-top: 12px;
+  text-shadow: 0 2px 0 rgba(255,255,255,.45); }
+.suit-ember .suit-mark { color: #c94f12; } .suit-tide .suit-mark { color: #0d6e96; }
+.suit-bloom .suit-mark { color: #1e7d3a; } .suit-stone .suit-mark { color: #5d3396; }
+.card .card-name { font-size: 16.5px; font-weight: 900; text-align: center; line-height: 1.12; margin-top: 3px; }
+.card .card-suit { font-size: 11px; font-weight: 900; letter-spacing: 2px; text-align: center; opacity: .72; }
+.card .card-text { margin-top: auto; background: rgba(255,255,255,.55); border-radius: 9px;
+  padding: 6px 7px; font-size: 13.5px; font-weight: 700; line-height: 1.25; text-align: center; min-height: 52px;
+  display: grid; place-items: center; }
+.card .card-text b { font-size: 17px; }
+.card.favoured { outline: 3px solid var(--gold-hot); outline-offset: 2px; }
+.card.favoured::after { content: "TIDE +2"; position: absolute; bottom: -11px; left: 50%;
+  transform: translateX(-50%); background: var(--gold); color: #4a2f05; font-size: 11px;
+  font-weight: 900; letter-spacing: 1px; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.card.resonant { box-shadow: 0 10px 24px rgba(0,0,0,.5), 0 0 22px 4px rgba(255,217,138,.85); }
+.card.mini { width: 112px; height: 166px; pointer-events: none; }
+.card.mini .suit-mark { font-size: 30px; margin-top: 8px; }
+.card.mini .card-name { font-size: 13.5px; }
+.card.mini .card-text { font-size: 12px; min-height: 48px; }
+.card.played { animation: card-land .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes card-land { from { transform: translateY(70px) rotate(5deg) scale(.8); opacity: 0 }
+  to { transform: none; opacity: 1 } }
+.card.dealt { animation: card-deal .5s cubic-bezier(.2,1.4,.4,1) backwards; }
+@keyframes card-deal { from { transform: translateY(90px) rotate(7deg); opacity: 0 } to { transform: none; opacity: 1 } }
+.title-cards { display: flex; gap: 14px; justify-content: center; margin: 8px 0 2px; }
+.title-cards .card { transform: rotate(var(--tilt, 0deg)); }
