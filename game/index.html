@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Tide — Lantern Duel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▲</text></svg>">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/cards.css">
+<link rel="stylesheet" href="styles/screens.css">
+</head>
+<body>
+<main id="stage">
+  <div id="backdrop" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="sea sea-back"></div>
+    <div class="sea sea-front"></div>
+    <div id="embers"></div>
+  </div>
+
+  <section id="title-screen" class="screen">
+    <div class="title-lanterns" aria-hidden="true"><span>◆</span><span>▲</span><span>●</span><span>✿</span></div>
+    <p class="eyebrow">A DUEL OF LANTERNS ON THE NIGHT TIDE</p>
+    <h1>EMBER&nbsp;TIDE</h1>
+    <p class="subtitle">Outshine Keeper Vey before the tide takes your light.</p>
+    <div class="title-cards" id="title-cards" aria-hidden="true"></div>
+    <div class="how-row">
+      <div><b>▲ Ember</b><span>burns bright</span></div>
+      <div><b>● Tide</b><span>flows &amp; draws</span></div>
+      <div><b>✿ Bloom</b><span>mends light</span></div>
+      <div><b>◆ Stone</b><span>holds fast</span></div>
+    </div>
+    <p class="rule-line">Chain the <b>same suit</b> for <b>Resonance +2</b> · the <b>favoured suit</b> each round hits harder · read Vey's <b>intent</b> and counter it.</p>
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button data-difficulty="calm">1 · Calm</button>
+      <button data-difficulty="storm" class="chosen">2 · Storm</button>
+      <button data-difficulty="tempest">3 · Tempest</button>
+    </div>
+    <button id="start-button" class="big-button">Light the lanterns <kbd>Enter</kbd></button>
+    <p class="keys-line"><kbd>1–7</kbd> play a card &nbsp; <kbd>Space</kbd> end turn &nbsp; <kbd>H</kbd> help &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>R</kbd> restart</p>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="top-bar">
+      <div class="brand">EMBER TIDE</div>
+      <div id="round-banner">Round 1 · <span id="favoured-label"></span></div>
+      <div id="score-strip"></div>
+    </header>
+
+    <div id="opponent-row" class="fighter-row">
+      <div class="portrait vey-portrait" aria-hidden="true"><div class="hood"></div><div class="face">◉‿◉</div><div class="lantern-glow"></div></div>
+      <div class="fighter-info">
+        <div class="fighter-name">Keeper Vey <span class="fighter-tag">rival lantern-keeper</span></div>
+        <div class="light-bar"><div id="vey-light-fill"></div><span id="vey-light-text"></span></div>
+        <div class="fighter-meta" id="vey-meta"></div>
+      </div>
+      <div id="intent-box" title="What Vey will do next">
+        <div class="intent-head">VEY'S INTENT</div>
+        <div id="intent-body"></div>
+      </div>
+      <div id="vey-hand" aria-label="Vey's hand"></div>
+    </div>
+
+    <div id="middle-row">
+      <div id="tide-meter" title="The tide favours one suit each round">
+        <div class="tide-head">TIDE FAVOURS</div>
+        <div id="tide-suit"></div>
+        <div id="tide-pips"></div>
+      </div>
+      <div id="arena">
+        <div id="played-zone"></div>
+        <div id="message-line">Your move — pick a card.</div>
+        <div id="chain-line"></div>
+      </div>
+      <aside id="ledger">
+        <div class="ledger-head">DUEL LEDGER</div>
+        <div id="ledger-rows"></div>
+        <div id="log-lines"></div>
+      </aside>
+    </div>
+
+    <div id="player-row" class="fighter-row">
+      <div class="portrait you-portrait" aria-hidden="true"><div class="hood"></div><div class="face">◕‿◕</div><div class="lantern-glow"></div></div>
+      <div class="fighter-info">
+        <div class="fighter-name">You <span class="fighter-tag">keeper of the west light</span></div>
+        <div class="light-bar you-bar"><div id="you-light-fill"></div><span id="you-light-text"></span></div>
+        <div class="fighter-meta" id="you-meta"></div>
+      </div>
+      <div id="spark-box"><div class="spark-head">SPARKS</div><div id="spark-pips"></div></div>
+      <button id="end-turn-button">End turn <kbd>Space</kbd></button>
+    </div>
+
+    <div id="hand-row">
+      <div id="deck-pile" title="Your deck"></div>
+      <div id="hand" aria-label="Your hand"></div>
+      <div id="discard-pile" title="Discard pile"></div>
+    </div>
+    <footer id="keys-footer"><kbd>1–7</kbd> play card &nbsp;·&nbsp; <kbd>Space</kbd> end turn &nbsp;·&nbsp; <kbd>H</kbd> help &nbsp;·&nbsp; <kbd>M</kbd> sound on/off &nbsp;·&nbsp; <kbd>R</kbd> restart &nbsp;·&nbsp; click a card to play it</footer>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <p class="eyebrow" id="end-eyebrow">THE TIDE SETTLES</p>
+    <h1 id="end-title">Victory</h1>
+    <p class="subtitle" id="end-subtitle"></p>
+    <div id="end-grade"></div>
+    <div id="end-stats"></div>
+    <div id="end-highlights"></div>
+    <button id="again-button" class="big-button">Duel again <kbd>Enter</kbd></button>
+    <p class="keys-line"><kbd>Enter</kbd> rematch &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>M</kbd> sound</p>
+  </section>
+
+  <div id="help-overlay" class="hidden" role="dialog" aria-label="How to play">
+    <div class="help-card">
+      <h2>How to play Ember Tide</h2>
+      <ul>
+        <li>Spend <b>Sparks</b> (top of each card) to play cards. You refill and draw every turn.</li>
+        <li><b>Resonance:</b> play the same suit as your previous card this turn for <b>+2</b> power and a longer chain.</li>
+        <li><b>Tide favour:</b> one suit is favoured each round — its cards gain <b>+2</b>. It rotates, so plan ahead.</li>
+        <li><b>Vey's intent</b> shows her next move. Guard against a big hit, or race her down first.</li>
+        <li>Guard (<b>◆ Stone</b>) becomes a shield that soaks damage. Bloom mends, Tide draws and refunds Sparks.</li>
+        <li>First lantern to reach <b>0 light</b> goes dark. That keeper loses.</li>
+      </ul>
+      <p class="keys-line"><kbd>1–7</kbd> play &nbsp; <kbd>Space</kbd> end turn &nbsp; <kbd>H</kbd> close help &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>R</kbd> restart</p>
+      <button id="help-close" class="big-button">Back to the duel <kbd>H</kbd></button>
+    </div>
+  </div>
+  <div id="float-layer" aria-hidden="true"></div>
+</main>
+<script type="module" src="src/boot.js"></script>
+</body>
+</html>
